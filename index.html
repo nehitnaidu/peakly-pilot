@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Become a Peaky — Peaklyy Pilot</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #060810;
+  --surface: rgba(255,255,255,0.035);
+  --surface-2: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.07);
+  --border-lit: rgba(255,210,80,0.35);
+  --accent: #f5c842;
+  --accent-dim: rgba(245,200,66,0.10);
+  --accent-glow: rgba(245,200,66,0.22);
+  --green: #5de8a0;
+  --green-dim: rgba(93,232,160,0.10);
+  --text: #eef0f5;
+  --muted: #6a7488;
+  --subtle: #3a4155;
+  --error: #f07575;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Ambient background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% -5%, rgba(245,200,66,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 5% 80%, rgba(93,232,160,0.06) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 35% at 95% 60%, rgba(91,142,240,0.05) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle grain */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 44px;
+  background: rgba(6,8,16,0.8);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+.logo span { color: var(--accent); }
+
+.nav-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid rgba(245,200,66,0.2);
+  padding: 5px 13px;
+  border-radius: 20px;
+  letter-spacing: 0.4px;
+}
+
+.dot-live {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 80px 24px 0;
+  text-align: center;
+}
+
+.pilot-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-dim);
+  border: 1px solid rgba(245,200,66,0.18);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 5.5vw, 62px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 22px;
+  color: var(--text);
+}
+
+.hero h1 .highlight {
+  display: inline-block;
+  position: relative;
+  color: var(--accent);
+}
+
+.hero h1 .highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  border-radius: 2px;
+  opacity: 0.5;
+}
+
+.hero-sub {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 540px;
+  margin: 0 auto 44px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.hero-sub strong {
+  color: #c8d0e0;
+  font-weight: 500;
+}
+
+/* ── VALUE PROPS ── */
+.value-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+
+.val-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  text-align: left;
+  max-width: 220px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.val-card:hover {
+  border-color: rgba(245,200,66,0.18);
+  background: var(--surface-2);
+}
+
+.val-icon {
+  font-size: 22px;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.val-card h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 3px;
+  font-family: 'Syne', sans-serif;
+}
+
+.val-card p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ── ELIGIBILITY BANNER ── */
+.eligibility {
+  position: relative;
+  z-index: 1;
+  max-width: 660px;
+  margin: 0 auto 28px;
+  padding: 0 20px;
+}
+
+.elig-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(93,232,160,0.06);
+  border: 1px solid rgba(93,232,160,0.18);
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 13px;
+  color: var(--green);
+}
+
+.elig-strip span { color: #8aeebc; font-weight: 500; }
+
+/* ── FORM CARD ── */
+.card-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 660px;
+  margin: 0 auto 72px;
+  padding: 0 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.025);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  overflow: hidden;
+  backdrop-filter: blur(24px);
+  box-shadow:
+    0 40px 100px rgba(0,0,0,0.5),
+    0 0 0 1px rgba(255,255,255,0.03) inset;
+  animation: fadeUp 0.65s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-top {
+  background: linear-gradient(135deg, rgba(245,200,66,0.08) 0%, rgba(93,232,160,0.04) 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 28px 40px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.card-top-text h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.card-top-text p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.spots-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(245,200,66,0.08);
+  border: 1px solid rgba(245,200,66,0.2);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.card-body { padding: 36px 40px 40px; }
+
+/* ── FORM ── */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field.full { grid-column: 1 / -1; }
+
+label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+input, select, textarea {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 15px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  width: 100%;
+  -webkit-appearance: none;
+}
+
+input::placeholder, textarea::placeholder { color: var(--subtle); }
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--border-lit);
+  background: rgba(245,200,66,0.03);
+  box-shadow: 0 0 0 3px rgba(245,200,66,0.06);
+}
+
+.field.invalid input,
+.field.invalid select,
+.field.invalid textarea {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(240,117,117,0.07);
+}
+
+.err-msg {
+  font-size: 11px;
+  color: var(--error);
+  display: none;
+}
+.field.invalid .err-msg { display: block; }
+
+select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236a7488' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+select option { background: #0e1018; color: var(--text); }
+
+textarea { resize: vertical; min-height: 96px; }
+
+/* Year pills */
+.year-group { display: flex; gap: 8px; }
+
+.yr {
+  flex: 1;
+  padding: 11px 6px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+  text-align: center;
+}
+
+.yr:hover { background: var(--surface-2); color: var(--text); }
+
+.yr.active {
+  background: var(--accent-dim);
+  border-color: rgba(245,200,66,0.35);
+  color: var(--accent);
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 28px 0;
+}
+
+/* Submit */
+.btn-submit {
+  width: 100%;
+  padding: 16px;
+  background: var(--accent);
+  color: #120f02;
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s, box-shadow 0.18s;
+  box-shadow: 0 4px 28px rgba(245,200,66,0.28);
+}
+
+.btn-submit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px rgba(245,200,66,0.38);
+}
+
+.btn-submit:active { transform: translateY(0); }
+
+.btn-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.submit-note {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+/* ── SUCCESS ── */
+.success-state {
+  display: none;
+  text-align: center;
+  padding: 56px 32px;
+  animation: fadeUp 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+
+.success-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  border: 1px solid rgba(245,200,66,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  font-size: 30px;
+  box-shadow: 0 0 40px rgba(245,200,66,0.15);
+}
+
+.success-state h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
+.success-state .tagline {
+  font-size: 15px;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.success-state p {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 360px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ── FOOTER ── */
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 28px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+footer strong { color: var(--accent); font-weight: 600; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 620px) {
+  nav { padding: 14px 20px; }
+  .hero { padding: 56px 20px 0; }
+  .card-top { padding: 22px 22px 20px; }
+  .card-body { padding: 26px 22px 30px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .field.full { grid-column: 1; }
+  .spots-badge { display: none; }
+  .yr { font-size: 12px; padding: 10px 3px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="logo">Peak<span>lyy</span></div>
+  <div class="nav-badge"><div class="dot-live"></div> Pilot Open</div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="pilot-tag">✦ Founding Cohort · Limited Spots</div>
+  <h1>Earn money while<br>you're <span class="highlight">still in college.</span></h1>
+  <p class="hero-sub">
+    Peaklyy is looking for <strong>driven students from Telangana & AP</strong> to be part of our first-ever pilot — pick up real micro-gigs, get paid, and build a proof-of-work portfolio before you graduate.
+  </p>
+
+  <div class="value-row">
+    <div class="val-card">
+      <div class="val-icon">💸</div>
+      <div>
+        <h4>Earn Real Money</h4>
+        <p>Complete micro-gigs and get paid directly to your account.</p>
+      </div>
+    </div>
+    <div class="val-card">
+      <div class="val-icon">🏆</div>
+      <div>
+        <h4>Build Proof-of-Work</h4>
+        <p>Every task you complete is verified and added to your profile.</p>
+      </div>
+    </div>
+    <div class="val-card">
+      <div class="val-icon">🚀</div>
+      <div>
+        <h4>First Access</h4>
+        <p>Be among the first students on the platform before public launch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Eligibility -->
+<div class="eligibility">
+  <div class="elig-strip">
+    ✅ &nbsp;Open exclusively to college students from <span>Telangana & Andhra Pradesh</span>
+  </div>
+</div>
+
+<!-- Form Card -->
+<div class="card-wrap">
+  <div class="card">
+    <div id="formSection">
+      <div class="card-top">
+        <div class="card-top-text">
+          <h2>Apply to be a Peaky</h2>
+          <p>Join the founding cohort. Takes under 2 minutes.</p>
+        </div>
+        <div class="spots-badge">⚡ Pilot spots filling fast</div>
+      </div>
+
+      <div class="card-body">
+        <form id="regForm" novalidate>
+          <div class="form-grid">
+
+            <div class="field full" id="f-name">
+              <label>Full Name</label>
+              <input type="text" id="name" placeholder="e.g. Arjun Reddy" autocomplete="name">
+              <span class="err-msg">Please enter your full name</span>
+            </div>
+
+            <div class="field" id="f-email">
+              <label>College Email / Personal Email</label>
+              <input type="email" id="email" placeholder="you@college.edu" autocomplete="email">
+              <span class="err-msg">Enter a valid email address</span>
+            </div>
+
+            <div class="field" id="f-phone">
+              <label>Phone Number</label>
+              <input type="tel" id="phone" placeholder="+91 98765 43210" autocomplete="tel">
+              <span class="err-msg">Enter your phone number</span>
+            </div>
+
+            <div class="field" id="f-college">
+              <label>College Name</label>
+              <input type="text" id="college" placeholder="e.g. JNTU Hyderabad">
+              <span class="err-msg">Please enter your college name</span>
+            </div>
+
+            <div class="field" id="f-branch">
+              <label>Branch / Department</label>
+              <input type="text" id="branch" placeholder="e.g. CSE, ECE, MBA, BBA">
+              <span class="err-msg">Please enter your branch</span>
+            </div>
+
+            <div class="field" id="f-year">
+              <label>Year of Study</label>
+              <div class="year-group">
+                <button type="button" class="yr" data-y="1">1st</button>
+                <button type="button" class="yr" data-y="2">2nd</button>
+                <button type="button" class="yr" data-y="3">3rd</button>
+                <button type="button" class="yr" data-y="4">4th</button>
+              </div>
+              <input type="hidden" id="year">
+              <span class="err-msg">Please select your year</span>
+            </div>
+
+            <div class="field full" id="f-skill">
+              <label>Skill Area You Want to Work In</label>
+              <select id="skill">
+                <option value="" disabled selected>Pick the area that fits you best</option>
+                <option>Web Development</option>
+                <option>UI/UX Design</option>
+                <option>AI / ML</option>
+                <option>Data Science</option>
+                <option>Digital Marketing</option>
+                <option>Content Creation</option>
+                <option>Other</option>
+              </select>
+              <span class="err-msg">Please select a skill area</span>
+            </div>
+
+            <div class="field full" id="f-reason">
+              <label>Why do you want to be a Peaky?</label>
+              <textarea id="reason" placeholder="Tell us what drives you — what you want to earn, build, or prove during college..."></textarea>
+              <span class="err-msg">Please tell us a bit about yourself</span>
+            </div>
+
+          </div>
+
+          <div class="divider"></div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">
+            Apply to the Pilot →
+          </button>
+          <p class="submit-note">Only for students in Telangana & Andhra Pradesh · No fees, ever.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Success -->
+    <div class="success-state" id="successState">
+      <div class="success-ring">🎉</div>
+      <h3>Welcome to the pilot!</h3>
+      <p class="tagline">You're officially on the Peaky waitlist.</p>
+      <p>Thank you for signing up! We'll reach out soon with your onboarding details. Get ready to earn, build, and stand out.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <strong>Peaklyy</strong> — AI powered career bridge for students &nbsp;·&nbsp; Hyderabad, India
+</footer>
+
+<script>
+  // Year selector
+  document.querySelectorAll('.yr').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.yr').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('year').value = btn.dataset.y;
+      document.getElementById('f-year').classList.remove('invalid');
+    });
+  });
+
+  // Validate
+  function validateEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function validatePhone(v) { return /^[\d\s\+\-]{7,15}$/.test(v.trim()); }
+
+  const validators = {
+    'f-name':    () => document.getElementById('name').value.trim().length > 1,
+    'f-email':   () => validateEmail(document.getElementById('email').value.trim()),
+    'f-phone':   () => validatePhone(document.getElementById('phone').value),
+    'f-college': () => document.getElementById('college').value.trim().length > 1,
+    'f-branch':  () => document.getElementById('branch').value.trim().length > 1,
+    'f-year':    () => document.getElementById('year').value !== '',
+    'f-skill':   () => document.getElementById('skill').value !== '',
+    'f-reason':  () => document.getElementById('reason').value.trim().length > 10,
+  };
+
+  // Live clear on input
+  ['name','email','phone','college','branch','skill','reason'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', () => {
+      const fid = el.closest('.field').id;
+      if (validators[fid]()) document.getElementById(fid).classList.remove('invalid');
+    });
+  });
+
+  document.getElementById('regForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    let valid = true;
+    for (const [fid, fn] of Object.entries(validators)) {
+      if (!fn()) {
+        document.getElementById(fid).classList.add('invalid');
+        valid = false;
+      } else {
+        document.getElementById(fid).classList.remove('invalid');
+      }
+    }
+
+    if (!valid) {
+      // Scroll to first error
+      const firstErr = document.querySelector('.field.invalid');
+      if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+
+    const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzAnvuE5djFHaO4owxCuEC5062HRp8uWDfm8nhc8kzP8BbXT4k6Cc34e0Z_H3GHVBrjmA/exec';
+
+    const payload = {
+      name:    document.getElementById('name').value.trim(),
+      email:   document.getElementById('email').value.trim(),
+      phone:   document.getElementById('phone').value.trim(),
+      college: document.getElementById('college').value.trim(),
+      branch:  document.getElementById('branch').value.trim(),
+      year:    document.getElementById('year').value,
+      skill:   document.getElementById('skill').value,
+      reason:  document.getElementById('reason').value.trim()
+    };
+
+    fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(() => {
+      document.getElementById('formSection').style.display = 'none';
+      document.getElementById('successState').style.display = 'block';
+    })
+    .catch(() => {
+      btn.disabled = false;
+      btn.textContent = 'Apply to the Pilot →';
+      alert('Something went wrong. Please try again.');
+    });
+  });
+</script>
+
+</body>
+</html>
